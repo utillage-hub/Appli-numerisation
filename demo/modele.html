@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Numérisation</title>
+<style>
+:root{--bg:#f1efee;--card:#fff;--fg:#2b2726;--muted:#6f6965;--line:#d9d4d1;--field:#fff;--red:#b8322b;--on-red:#fff;--bad:#b8322b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171413;--card:#221e1d;--fg:#eeeae8;--muted:#a9a29f;--line:#3a3432;--field:#1b1817;--red:#d0473f;--bad:#f08a83;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171413;--card:#221e1d;--fg:#eeeae8;--muted:#a9a29f;--line:#3a3432;--field:#1b1817;--red:#d0473f;--bad:#f08a83;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:8px 14px 90px}
+</style></head><body><main id="num"></main>
+
+<script>/*MODULE*/</script>
+<script>/*DEBOGAGE*/</script>
+<script>
+var ecran = Numerisation.monter(document.getElementById('num'));
+if (typeof Debogage !== 'undefined') Debogage.init({ projet: 'Numérisation', version: '{{VERSION}}', ecran: function () { return 'Numérisation › ' + ecran.etat().vue; }, etat: function () { return ecran.etat(); } });
+</script></body></html>

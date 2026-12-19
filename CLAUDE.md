@@ -6,14 +6,19 @@ documentation restent en français, tutoiement dans l'interface.
 Aucune donnée réelle dans ce dépôt : pas de vrai document, pas de vraie facture, pas de
 photo personnelle. La démo et les tests n'utilisent que des documents inventés.
 
-## Avant de coder
+## Où on en est
 
-1. **Mesurer la vitesse sur un Android 7** : détection des bords en JavaScript (opencv.js)
-   contre détection native. C'est cet essai qui décide entre le tout-JavaScript et le mixte.
-   Tant qu'il n'est pas fait, ne pas écrire la visée.
-2. La **première version** est fixée : visée en direct, recadrage, filtres, plusieurs pages,
-   PDF. Ne pas commencer par l'OCR, les signatures ou les filigranes.
-3. Reprendre ce qui existe dans Mes comptes plutôt que de le réécrire.
+- Fait (0.1.0) : photo ou image, bords repérés, recadrage, redressement, rendus, pages, PDF.
+- **La visée en direct n'est pas écrite, et c'est voulu.** D'abord mesurer la vitesse sur un
+  Android 7 : bouton « Mesurer la vitesse de ce téléphone » sur l'écran vide. Sous 70 ms par
+  image, la visée peut se faire dans la page ; au-delà de 160 ms, il faut la version native
+  (CameraX + C++). Noter les mesures dans `docs/VITESSE.md`.
+- Ensuite seulement : OCR, signatures, filigranes, carte recto verso.
+
+## Travailler ici
+
+- Modifier `src/`, jamais `dist/` ni `demo/index.html` : lancer `python3 outils/construire.py`.
+- Après chaque changement : les essais de `tests/README.md`.
 
 ## Licences — à ne jamais enfreindre
 

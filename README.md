@@ -6,15 +6,17 @@ filtrer, empiler les pages, lire le texte, sortir un PDF.
 Module commun **et** application complète. Mes comptes et la Caisse à Outils viennent y tirer
 la fonctionnalité.
 
-## État
+## Ce qui marche (0.1.0)
 
-**Ossature seulement.** Rien n'est codé. Le brief est dans le projet Claude « Application
-Android » : `claude/feuille-de-route.md` § D1, et les sources à reprendre dans
-`claude/scanner-documents-sources.md`.
+- Photo ou images du téléphone, plusieurs à la suite. Sens de la photo corrigé, même sur un vieil Android.
+- Bords repérés, coins et côtés à déplacer au doigt avec une loupe, pivoter.
+- Page redressée à ses vraies proportions. Une feuille A4 sort en A4.
+- Cinq rendus : original, couleur nette, éclairci, gris, noir et blanc. Ombres retirées. Luminosité et contraste.
+- Plusieurs pages : déplacer par appui long, retirer, refaire, dupliquer, même aspect partout.
+- PDF (A4 ou taille du document, trois qualités) et images.
+- Avertit d'une photo sombre ou floue. Le document en cours est gardé si l'appli se ferme.
 
-## Première version — décidée
-
-Visée en direct, recadrage, filtres, plusieurs pages, PDF. Le reste vient après.
+**Pas encore : la visée en direct.** Elle attend la mesure de vitesse (`docs/VITESSE.md`).
 
 ## La prise de vue vit ici
 
@@ -83,10 +85,10 @@ afficher.
 ## Organisation du dépôt
 
 ```
-java/fr/utillage/numerisation/   CameraX, pont Android, OCR ML Kit
-natif/                           le C++ OpenCV, si l'option mixte est retenue
-web/                             éditeur, filtres, pages, PDF
-demo/                            application de démonstration
-docs/                            PONT.md et LICENCES-TIERCES.md
-tests/                           essais, dont la mesure de vitesse sur Android 7
+src/      traitement d'image, PDF, écran (assemblés par outils/construire.py)
+dist/     numerisation.js : ce que les applications recopient
+demo/     page d'essai
+docs/     PONT.md, VITESSE.md, LICENCES-TIERCES.md
+tests/    voir tests/README.md
+java/     réservé à la visée native, si la mesure l'impose
 ```
